@@ -1,12 +1,142 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="MauiAppCadastroEvento.Views.CadastroEventos"
-             Title="CadastroEventos">
-    <VerticalStackLayout>
+             x:Class="MauiAppCadastroEventos.Views.CadastroEventos"
+             Title="CadastroEventos"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="White">
+
+    <VerticalStackLayout VerticalOptions="CenterAndExpand"
+                         Padding="20"
+                         Spacing="20">
+
         <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
+               Text="CADASTRO EVENTOS"
+               FontFamily="Karla"
+               FontSize="30"
+               FontAttributes="Bold"
+               TextColor="#2C3E50"
+               HorizontalOptions="Center" />
+
+
+
+        <Frame Padding="20"
+               CornerRadius="0"
+               BackgroundColor="#FFFFFF"
+               HasShadow="True"
+               BorderColor="#d7d7d7">
+
+            <VerticalStackLayout Spacing="20">
+
+                <!-- Nomo evento -->
+                <Label Text="Nome do Evento"
+                       FontFamily="Karla"
+                       FontSize="15"
+                       FontAttributes="Bold"
+                       TextColor="#2C3E50"
+                       HorizontalOptions="Center">
+
+                </Label>
+
+                <Entry Placeholder="Digite o nome do evento"
+                       BackgroundColor="#cccccc"
+                       Text="{Binding NomeEvento}" />
+
+                <!-- Duração da estadia -->
+                <Frame Padding="15" 
+                       CornerRadius="15"
+                       BackgroundColor="#FFFFFF"
+                       BorderColor="Transparent">
+                    <Frame.Shadow>
+                        <Shadow 
+                            Brush="Black"
+                            Offset="5,5"
+                            Radius="10"
+                            Opacity="0.3"/>
+                    </Frame.Shadow>
+
+                    <VerticalStackLayout Spacing="15">
+                        <Label Text="Duração do Evento" 
+                               FontAttributes="Bold"
+                               TextColor="#2C3E50"/>
+
+                        <HorizontalStackLayout Spacing="10">
+                            <Label Text="Início:" WidthRequest="80" TextColor="#2C3E50"/>
+                            <DatePicker x:Name="dtpck_checkin"
+                                            Format="dd/MM/yyyy"
+                                            BackgroundColor="#cccccc"
+                                            TextColor="#2C3E50"/>
+                        </HorizontalStackLayout>
+
+                        <HorizontalStackLayout Spacing="10">
+                            <Label Text="Término:" WidthRequest="80" TextColor="#2C3E50"/>
+                            <DatePicker x:Name="dtpck_checkout"
+                                        Format="dd/MM/yyyy"
+                                        BackgroundColor="#cccccc"
+                                        TextColor="#2C3E50"/>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Número de Participantes -->
+                <Label Text="Número de Participantes"
+                       FontFamily="Karla"
+                       FontSize="15"
+                       FontAttributes="Bold"
+                       TextColor="#2C3E50"
+                       HorizontalOptions="Center">
+
+                </Label>
+
+                <Entry Placeholder="Digite o n° de participantes"
+                       BackgroundColor="#cccccc"
+                       Text="{Binding NomeEvento}" />
+
+                <!-- Local -->
+                <Label Text="Local do Evento"
+                       FontFamily="Karla"
+                       FontSize="15"
+                       FontAttributes="Bold"
+                       TextColor="#2C3E50"
+                       HorizontalOptions="Center">
+
+                </Label>
+
+                <Entry Placeholder="Digite o local do evento"
+                       BackgroundColor="#cccccc"
+                       Text="{Binding NomeEvento}" />
+
+                <!-- Custo -->
+                <Label Text="Custo por Participante"
+                       FontFamily="Karla"
+                       FontSize="15"
+                       FontAttributes="Bold"
+                       TextColor="#2C3E50"
+                       HorizontalOptions="Center">
+
+                </Label>
+
+                <Entry Placeholder="Digite o custo por participante"
+                       BackgroundColor="#cccccc"
+                       Text="{Binding NomeEvento}" />
+
+
+
+                <!-- Botão -->
+                <Frame CornerRadius="12"
+                       Padding="0"
+                       HasShadow="True"
+                       BackgroundColor="#FFFFFF"
+                       BorderColor="Transparent"
+                       HeightRequest="50">
+                    <Button Text="Avançar"
+                            BackgroundColor="#212121"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="10"/>
+                </Frame>
+            </VerticalStackLayout>
+        </Frame>
+
     </VerticalStackLayout>
 </ContentPage>
